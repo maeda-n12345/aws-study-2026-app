@@ -9,6 +9,7 @@
   <link rel="stylesheet" th:href="@{/css/base.css}">
   <link rel="stylesheet" th:href="@{/css/layout.css}">
   <link rel="stylesheet" th:href="@{/css/menu.css}">
+  <link rel="stylesheet" th:href="@{/css/sidebar.css}">
 </head>
 
 
@@ -19,7 +20,7 @@
     <h1>管理者用ホーム</h1>
     <div class="button-container">
       <!-- 管理者用履歴画面 -->
-      <button class="btn-option" th:onclick="|location.href='@{/history}'|">管理者用履歴</button>
+      <button class="btn-option" th:onclick="|location.href='@{/history}'|">対戦履歴</button>
 
       <!-- 管理画面 -->
       <button class="btn-option" th:onclick="|location.href='@{/user/list}'|">ユーザー管理</button>

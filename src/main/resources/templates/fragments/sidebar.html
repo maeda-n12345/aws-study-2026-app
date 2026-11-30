@@ -79,18 +79,6 @@
             </svg>High&Low</a>
         </li>
 
-        <li th:if="${isAdmin == true}" th:classappend="${activeMenu == 'user'} ? 'active'">
-          <a th:href="@{/user/list}">
-            <!--アイコン-->
-            <svg class="sidebar-icon lucide lucide-house preview-icon" xmlns="http://www.w3.org/2000/svg" width="24"
-              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <circle cx="12" cy="8" r="5" />
-              <path d="M20 21a8 8 0 0 0-16 0" />
-            </svg>
-            ユーザー管理</a>
-        </li>
-
         <li th:if="${loginUser != null}" th:classappend="${activeMenu == 'history'} ? 'active'">
           <a th:href="@{/history}">
             <!--アイコン-->
@@ -102,6 +90,18 @@
               <path d="M12 7v5l4 2" />
             </svg>
             対戦履歴</a>
+        </li>
+        
+        <li th:if="${isAdmin == true}" th:classappend="${activeMenu == 'user'} ? 'active'">
+          <a th:href="@{/user/list}">
+            <!--アイコン-->
+            <svg class="sidebar-icon lucide lucide-house preview-icon" xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="8" r="5" />
+              <path d="M20 21a8 8 0 0 0-16 0" />
+            </svg>
+            ユーザー管理</a>
         </li>
 
         <li class="logout-item" th:if="${loginUser != null}">
