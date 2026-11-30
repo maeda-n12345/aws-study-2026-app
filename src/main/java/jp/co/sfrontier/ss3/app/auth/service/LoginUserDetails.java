@@ -8,6 +8,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import jp.co.sfrontier.ss3.app.auth.domain.UserRole;
 import jp.co.sfrontier.ss3.app.user.entity.UserInformation;
 import lombok.RequiredArgsConstructor;
 
@@ -26,9 +27,9 @@ public class LoginUserDetails implements UserDetails{
 
 		// ユーザ名が admin の場合だけ管理者ユーザ、それ以外は一般ユーザとする
 		if ("admin".equals(user.getUserName())) {
-			authorities.add(new SimpleGrantedAuthority("ROLE_ADMIN"));
+			authorities.add(new SimpleGrantedAuthority(UserRole.ADMIN.getAuthority()));
 		} else {
-			authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
+			authorities.add(new SimpleGrantedAuthority(UserRole.USER.getAuthority()));
 		}
 
 		return authorities;
