@@ -20,7 +20,7 @@ jobs:
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v8
         with:
           script: |
             // ===== ここだけ自分たちに合わせて書き換える =====
@@ -84,16 +84,29 @@ jobs:
 
             core.info('現在のレビュー件数: ' + JSON.stringify(counts));
 
-            // 作成者以外で、件数がいちばん少ない人を選ぶ（同数ならランダム）
-            const candidates = members.filter(m => m !== author);
-            const min = Math.min(...candidates.map(m => counts[m]));
-            const lowest = candidates.filter(m => counts[m] === min);
-            const reviewer = lowest[Math.floor(Math.random() * lowest.length)];
+            // 作成者以外を「件数が少ない順（同数ならランダム）」に並べる
+            const candidates = members
+              .filter(m => m !== author)
+              .map(m => ({ m, count: counts[m], r: Math.random() }))
+              .sort((a, b) => a.count - b.count || a.r - b.r);
 
-            core.info(`${author} のPR #${pr.number} → レビュアーは ${reviewer}（件数 ${min}）`);
-
-            await github.rest.pulls.requestReviewers({
-              owner, repo,
-              pull_number: pr.number,
-              reviewers: [reviewer],
-            });
+            // 上から順に依頼してみて、依頼できなかった人（Collaborator未承認など）は飛ばす
+            const skipped = [];
+            for (const { m, count } of candidates) {
+              try {
+                await github.rest.pulls.requestReviewers({
+                  owner, repo,
+                  pull_number: pr.number,
+                  reviewers: [m],
+                });
+                core.info(`${author} のPR #${pr.number} → レビュアーは ${m}（件数 ${count}）`);
+                if (skipped.length > 0) {
+                  core.warning(`依頼できなかった人: ${skipped.join(', ')}（Collaboratorの招待を承認しているか確認）`);
+                }
+                return;
+              } catch (e) {
+                core.info(`${m} には依頼できなかった: ${e.message}`);
+                skipped.push(m);
+              }
+            }
+            core.setFailed(`誰にもレビューを依頼できなかった: ${skipped.join(', ')}`);
