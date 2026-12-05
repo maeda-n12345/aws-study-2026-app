@@ -16,7 +16,7 @@ import lombok.RequiredArgsConstructor;
  * DB のユーザー情報を使って Spring Security の認証を行うクラス
  */
 @RequiredArgsConstructor
-public class LoginUserDetails implements UserDetails{
+public class LoginUserDetails implements UserDetails {
 
 	private final UserInformation user;
 
@@ -67,5 +67,15 @@ public class LoginUserDetails implements UserDetails{
 
 	public UserInformation getUser() {
 		return user;
+	}
+
+	/**
+	 * ログインユーザーが管理者かどうかを判定する
+	 * 
+	 * @return 管理者ならtrue、管理者以外ならfalse
+	 */
+	public boolean isAdmin() {
+		return getAuthorities().stream()
+				.anyMatch(authority -> authority.getAuthority().equals(UserRole.ADMIN.getAuthority()));
 	}
 }
