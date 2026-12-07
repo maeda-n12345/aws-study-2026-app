@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>対戦成績</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+	<link rel="stylesheet" th:href="@{/css/layout.css}">
+</head>
+
+<body>
+    <div class="layout">
+        <div id="overlay" class="overlay"></div>
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <main class="container statistics-page">
+			<div class="statistics-layout">
+
+            <h1>対戦成績</h1>
+
+            <h2>総合成績</h2>
+
+            <p th:text="|対戦回数：${statistics.totalMatchCount}回|">対戦回数：0回</p>
+            <p th:text="|勝利数：${statistics.totalWinCount}回|">勝利数：0回</p>
+            <p th:text="|敗北数：${statistics.totalLoseCount}回|">敗北数：0回</p>
+            <p th:text="|勝率：${statistics.totalWinRate}%|">勝率：0.0%</p>
+
+            <h2>ゲーム別成績</h2>
+
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>ゲーム</th>
+                        <th>対戦回数</th>
+                        <th>勝利数</th>
+                        <th>敗北数</th>
+                        <th>勝率</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="row : ${statistics.rows}">
+                        <td th:text="${row.gameTypeName}">じゃんけん</td>
+                        <td th:text="|${row.matchCount}回|">0回</td>
+                        <td th:text="|${row.winCount}回|">0回</td>
+                        <td th:text="|${row.loseCount}回|">0回</td>
+                        <td th:text="|${row.winRate}%|">0.0%</td>
+                    </tr>
+                </tbody>
+            </table>
+			
+			</div>
+        </main>
+    </div>
+
+    <script th:src="@{/js/sidebar.js}"></script>
+
+</body>
+
+</html>
