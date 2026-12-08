@@ -8,6 +8,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import jp.co.sfrontier.ss3.app.auth.domain.UserRole;
 import jp.co.sfrontier.ss3.app.user.entity.UserInformation;
 import lombok.RequiredArgsConstructor;
 
@@ -15,7 +16,7 @@ import lombok.RequiredArgsConstructor;
  * DB のユーザー情報を使って Spring Security の認証を行うクラス
  */
 @RequiredArgsConstructor
-public class LoginUserDetails implements UserDetails{
+public class LoginUserDetails implements UserDetails {
 
 	private final UserInformation user;
 
@@ -26,9 +27,9 @@ public class LoginUserDetails implements UserDetails{
 
 		// ユーザ名が admin の場合だけ管理者ユーザ、それ以外は一般ユーザとする
 		if ("admin".equals(user.getUserName())) {
-			authorities.add(new SimpleGrantedAuthority("ROLE_ADMIN"));
+			authorities.add(new SimpleGrantedAuthority(UserRole.ADMIN.getAuthority()));
 		} else {
-			authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
+			authorities.add(new SimpleGrantedAuthority(UserRole.USER.getAuthority()));
 		}
 
 		return authorities;
@@ -66,5 +67,15 @@ public class LoginUserDetails implements UserDetails{
 
 	public UserInformation getUser() {
 		return user;
+	}
+
+	/**
+	 * ログインユーザーが管理者かどうかを判定する
+	 * 
+	 * @return 管理者ならtrue、管理者以外ならfalse
+	 */
+	public boolean isAdmin() {
+		return getAuthorities().stream()
+				.anyMatch(authority -> authority.getAuthority().equals(UserRole.ADMIN.getAuthority()));
 	}
 }
