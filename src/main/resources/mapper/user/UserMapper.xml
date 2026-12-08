@@ -17,6 +17,7 @@
 		<result column="create_datetime" property="createDatetime" />
 		<result column="update_datetime" property="updateDatetime" />
 		<result column="version" property="version" />
+		<result column="cognito_sub" property="cognitoSub" />
 	</resultMap>
 
 	<select id="findByUserName" parameterType="string"
@@ -39,6 +40,15 @@
 		WHERE user_name =
 		#{userNameOrMailAddress}
 		OR mail_address = #{userNameOrMailAddress}
+	</select>
+
+	<!-- Cognitoのユーザー固有IDからユーザー情報を取得する -->
+	<select id="findByCognitoSub" parameterType="string"
+		resultMap="userInformationMap">
+
+		SELECT * FROM user_information_tbl
+		WHERE cognito_sub = #{cognitoSub}
+
 	</select>
 
 	<!-- 指定したユーザー名の登録件数を取得する -->
@@ -88,9 +98,11 @@
 
 		UPDATE user_information_tbl
 		SET
-		password = #{encodedPassword},
+		password =
+		#{encodedPassword},
 		update_datetime = CURRENT_TIMESTAMP,
-		version = version + 1
+		version =
+		version + 1
 		WHERE
 		user_id = #{userId}
 
