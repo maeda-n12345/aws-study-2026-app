@@ -4,6 +4,7 @@ import java.util.Collection;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import jp.co.sfrontier.ss3.app.auth.domain.UserRole;
 import jp.co.sfrontier.ss3.app.user.entity.UserInformation;
 import lombok.RequiredArgsConstructor;
 
@@ -55,5 +56,15 @@ public class LoginUserDetails implements UserDetails {
 
 	public UserInformation getUser() {
 		return user;
+	}
+
+	/**
+	 * ログインユーザーが管理者かどうかを判定する
+	 *
+	 * @return 管理者ならtrue、管理者以外ならfalse
+	 */
+	public boolean isAdmin() {
+		return getAuthorities().stream()
+				.anyMatch(authority -> authority.getAuthority().equals(UserRole.ADMIN.getAuthority()));
 	}
 }

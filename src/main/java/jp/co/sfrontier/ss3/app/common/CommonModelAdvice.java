@@ -30,4 +30,20 @@ public class CommonModelAdvice {
 		return loginUser.getUser();
 	}
 
+	/**
+	 * ログインユーザーが管理者かどうかを判定する
+	 * 
+	 * @param loginUser ログインユーザー情報
+	 * @return 管理者ならtrue、未ログインまたは管理者以外ならfalse
+	 */
+	@ModelAttribute("isAdmin")
+	public boolean isAdmin(@AuthenticationPrincipal LoginUserDetails loginUser) {
+
+		if (loginUser == null) {
+			return false;
+		}
+
+		return loginUser.isAdmin();
+	}
+
 }

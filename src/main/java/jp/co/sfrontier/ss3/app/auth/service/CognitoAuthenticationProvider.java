@@ -17,6 +17,7 @@ import org.springframework.security.oauth2.jwt.JwtException;
 import org.springframework.stereotype.Component;
 
 import jp.co.sfrontier.ss3.app.user.entity.UserInformation;
+import jp.co.sfrontier.ss3.app.auth.domain.UserRole;
 import jp.co.sfrontier.ss3.app.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import software.amazon.awssdk.core.exception.SdkException;
@@ -121,20 +122,18 @@ public class CognitoAuthenticationProvider implements AuthenticationProvider {
 		}
 
 		// 所属グループを確認する
-		boolean isAdmin = groups.contains("ADMIN");
-		boolean isUser = groups.contains("USER");
+		boolean isAdmin = groups.contains(UserRole.ADMIN.name());
+		boolean isUser = groups.contains(UserRole.USER.name());
 
 		// 権限を判定する
 		List<GrantedAuthority> authorities;
 
 		if (isAdmin && !isUser) {
-			authorities = List.of(new SimpleGrantedAuthority("ROLE_ADMIN"));
-
+		    authorities = List.of(new SimpleGrantedAuthority(UserRole.ADMIN.getAuthority()));
 		} else if (isUser && !isAdmin) {
-			authorities = List.of(new SimpleGrantedAuthority("ROLE_USER"));
-
+		    authorities = List.of(new SimpleGrantedAuthority(UserRole.USER.getAuthority()));
 		} else {
-			throw new BadCredentialsException("グループの設定が正しくありません");
+		    throw new BadCredentialsException("グループの設定が正しくありません");
 		}
 
 		// ログインユーザー情報を生成する
