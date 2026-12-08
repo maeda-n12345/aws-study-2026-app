@@ -39,12 +39,10 @@ public class SecurityConfig {
 		http.authenticationManager(authenticationManager());
 
 		http.authorizeHttpRequests(authz -> authz
-				// Cognito未対応の機能は一時的にアクセス禁止
-				.requestMatchers("/register", "/changePassword").denyAll()
-
 				// 誰でもアクセス可能
-				// ログイン画面、静的リソース
-				.requestMatchers("/login", "/css/**", "/js/**", "/images/**").permitAll()
+				// ログイン画面、新規登録画面、パスワード再設定画面、静的リソース
+				.requestMatchers("/login", "/register", "/forgotPassword", "/changePassword",
+				        "/css/**", "/js/**", "/images/**").permitAll()
 
 				// 管理ユーザのみアクセス可能(ユーザ管理画面)
 				.requestMatchers("/user/**").hasRole(UserRole.ADMIN.name())

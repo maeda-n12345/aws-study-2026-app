@@ -69,7 +69,10 @@
 		mail_address = #{mailAddress}
 	</select>
 
-	<!-- ユーザーを新規登録する。 user_idはDBで自動採番するため指定しない。 passwordには、Serviceでハッシュ化した値を渡す。 -->
+	<!-- ユーザーを新規登録する。
+     user_idはDBで自動採番するため指定しない。
+     cognito_subにはCognitoのユーザー固有IDを設定する。
+     passwordはCognito移行完了まで暫定的に保持する。 -->
 	<insert id="insert">
 
 		INSERT INTO user_information_tbl (
@@ -79,7 +82,8 @@
 		status,
 		create_datetime,
 		update_datetime,
-		version
+		version,
+		cognito_sub
 		)
 		VALUES (
 		#{user.userName},
@@ -88,7 +92,8 @@
 		#{user.status},
 		CURRENT_TIMESTAMP,
 		CURRENT_TIMESTAMP,
-		1
+		1,
+		#{user.cognitoSub}
 		)
 
 	</insert>
