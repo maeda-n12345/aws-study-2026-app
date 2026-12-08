@@ -17,7 +17,7 @@ public class RegisterForm {
 
 	@NotBlank(message = "パスワードを入力してください。")
 	@Size(min = 8, max = 32, message = "パスワードは8～32文字で入力してください。")
-	@Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).+$", message = "パスワードは英大文字・英小文字・数字を含める必要があります。")
+	@Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[\\p{Punct}]).+$", message = "パスワードは英大文字・英小文字・数字・記号を含める必要があります。")
 	private String password;
 
 	public String getMailAddress() {

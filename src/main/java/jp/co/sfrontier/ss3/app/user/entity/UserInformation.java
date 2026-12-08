@@ -38,4 +38,7 @@ public class UserInformation implements Serializable{
 
 	    /** 更新管理用のバージョン */
 	    private Integer version;
+
+	    /** Cognitoのユーザー固有ID */
+	    private String cognitoSub;
 }
