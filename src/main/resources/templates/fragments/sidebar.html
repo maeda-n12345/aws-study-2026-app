@@ -37,6 +37,10 @@
           <a th:href="@{/lookoverthere/play}">あっちむいてほい</a>
         </li>
 
+        <li th:if="${loginUser != null}" th:classappend="${activeMenu == 'statistics'} ? 'active'">
+          <a th:href="@{/statistics}">対戦成績</a>
+        </li>
+        
         <li th:if="${loginUser != null}" th:classappend="${activeMenu == 'history'} ? 'active'">
           <a th:href="@{/history}">対戦履歴</a>
         </li>
