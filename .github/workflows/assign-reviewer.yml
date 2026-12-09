@@ -30,7 +30,7 @@ jobs:
               'Reo0414', 'sakuraM25220266', 'maeda-n12345',
             ];
             // この日以降に作られたPRだけ数える（集計をリセットしたいときに変える）
-            const countSince = new Date('2026-12-01T00:00:00+09:00');
+            const countSince = new Date('2026-11-01T00:00:00+09:00');
             // ================================================
 
             const { owner, repo } = context.repo;
