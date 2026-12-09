@@ -34,61 +34,36 @@
 
           <a class="tab" th:href="@{/history(tab='acchi')}"
             th:classappend="${tab == 'acchi'} ? 'active' : ''">あっちむいてほい対戦履歴</a>
-			
-          <a class="tab" th:href="@{/history(tab='highandlow')}"
-		     th:classappend="${tab == 'highandlow'} ? 'active' : ''">ハイアンドロー対戦履歴</a>
         </header>
 
 
-		<!-- じゃんけん・あっちむいてほい -->
-		<table class="history-table" th:if="${tab == 'janken' or tab == 'acchi'}">
-		    <thead>
-		        <tr>
-		            <th>対戦日時</th>
-		            <th>ゲームタイプ</th>
-		            <th>ユーザー</th>
-		            <th>対戦相手</th>
-		            <th>対戦結果</th>
-		        </tr>
-		    </thead>
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>対戦日時</th>
+              <th>ゲームタイプ</th>
+              <th>ユーザー</th>
+              <th>対戦相手</th>
+              <th>対戦結果</th>
+            </tr>
+          </thead>
 
-		    <tbody>
-		        <tr th:each="row : ${rows}">
-		            <td th:text="${row.executeDatetime}"></td>
-		            <td th:text="${row.gameTypeName}"></td>
-		            <td th:text="${row.userName}"></td>
-		            <td th:text="${row.opponent}"></td>
-		            <td th:text="${row.result}"></td>
-		        </tr>
-		    </tbody>
-		</table>
+          <tbody>
+            <!-- rowsが空のとき -->
+            <tr th:if="${#lists.isEmpty(rows)}">
+              <td colspan="5">履歴がありません</td>
+            </tr>
 
-		<!-- 一覧表示・ハイアンドロー -->
-		<table class="history-table" th:if="${tab == 'highandlow' or tab == 'all'}">
-		    <thead>
-		        <tr>
-		            <th>対戦日時</th>
-		            <th>ユーザー</th>
-		            <th>親のカード</th>
-		            <th>子のカード</th>
-		            <th>予想</th>
-		            <th>対戦相手</th>
-		            <th>対戦結果</th>
-		        </tr>
-		    </thead>
-
-		    <tbody>
-		        <tr th:each="row : ${rows}">
-		            <td th:text="${row.executeDatetime}"></td>
-		            <td th:text="${row.userName}"></td>
-		            <td th:text="${row.parentCard}"></td>
-		            <td th:text="${row.childCard}"></td>
-		            <td th:text="${row.expectation}"></td>
-		            <td th:text="${row.opponent}"></td>
-		            <td th:text="${row.result}"></td>
-		        </tr>
-		    </tbody>
-		</table>
+            <!-- rowsを繰り返し表示 -->
+            <tr th:each="row, stat : ${rows}" th:classappend="${stat.index % 2 == 0} ? 'is-gray' : ''">
+              <td><span th:text="${row.executeDatetime}"></span></td>
+              <td><span th:text="${row.gameTypeName}"></span></td>
+              <td><span th:text="${row.userName}"></span></td>
+              <td><span th:text="${row.opponent}"></span></td>
+              <td><span th:text="${row.result}"></span></td>
+            </tr>
+          </tbody>
+        </table>
 
         <!-- 全ページ数が1より小さい場合はページ数を表示しない -->
         <div class="pagination" th:if="${totalPages > 1}">

@@ -57,13 +57,9 @@
     rh.GAME_TYPE_ID AS gameTypeId,
     gt.GAME_NAME AS gameTypeName,
     o.USER_NAME AS opponent,
-	r.RESULT_NAME AS result,
-	rh.PARENT_CARD_SUIT AS parentCardSuit,
-	rh.PARENT_CARD_RANK AS parentCardRank,
-	rh.CHILD_CARD_SUIT AS childCardSuit,
-	rh.CHILD_CARD_RANK AS childCardRank,
-	rh.USER_CHOICE AS expectation
-	FROM RESULT_HISTORY_TBL rh
+    r.RESULT_NAME AS
+    result
+    FROM RESULT_HISTORY_TBL rh
     INNER JOIN USER_INFORMATION_TBL u ON
     rh.USER_ID = u.USER_ID
     INNER JOIN USER_INFORMATION_TBL o ON rh.OPPONENT
