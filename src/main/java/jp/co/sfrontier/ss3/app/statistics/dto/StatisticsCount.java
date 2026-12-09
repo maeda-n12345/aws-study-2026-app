@@ -22,7 +22,7 @@ public class StatisticsCount {
 	private final long loseCount;
 	
     /** 引き分け数 */
-    private long drawCount;
+    private final long drawCount;
 	    
     public StatisticsCount(int gameTypeId, long  matchCount, long winCount, long loseCount, long drawCount){
 		this.gameTypeId = GameType.fromId(gameTypeId);

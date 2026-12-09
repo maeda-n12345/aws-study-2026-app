@@ -44,7 +44,7 @@ public class SecurityConfig {
 				.requestMatchers("/user/**").hasRole("ADMIN")
 
 				// 一般ユーザのみアクセス可能
-				.requestMatchers("/janken/**", "/lookoverthere/**").hasRole("USER")
+				.requestMatchers("/janken/**","/lookoverthere/**","/statistics/**").hasRole("USER")
 
 				// 管理ユーザも一般ユーザもアクセス可能(履歴画面)
 				.requestMatchers("/history").hasAnyRole("USER", "ADMIN")
