@@ -1,0 +1,393 @@
+/* ========================================
+   管理者ホーム専用スタイル
+   共通CSSの後に読み込むこと
+======================================== */
+
+
+/* ========================================
+   ページ全体
+======================================== */
+
+body.admin-home-page {
+	background: #f0f4fa;
+	color: #17243b;
+}
+
+main.admin-dashboard {
+	--home-accent: #2459cc;
+
+	max-width: 1140px;
+	padding-top: 10px;
+}
+
+
+/* ========================================
+   ヘッダー
+======================================== */
+
+.admin-dashboard .home-topbar {
+	min-height: 46px;
+	margin-bottom: 12px;
+}
+
+.admin-dashboard .home-page-name {
+	color: #17243b;
+	font-size: 20px;
+	font-weight: 700;
+}
+
+.admin-dashboard .home-user-name {
+	min-width: 0;
+	color: #53637b;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+
+/* ========================================
+   ウェルカムバナー
+======================================== */
+
+.admin-dashboard .home-banner {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 96px;
+	margin-bottom: 15px;
+	padding: 20px 26px;
+	background: linear-gradient(110deg, #273548 0%, #465d73 100%);
+	border-radius: 17px;
+	box-shadow: 0 6px 16px #1c3b7914;
+	isolation: isolate;
+	overflow: hidden;
+}
+
+/* バナー右側の円形装飾 */
+.admin-dashboard .home-banner::after {
+	content: "";
+	position: absolute;
+	top: -90px;
+	right: -35px;
+	z-index: -1;
+	width: 260px;
+	height: 260px;
+	border: 1px solid #ffffff20;
+	border-radius: 50%;
+	box-shadow:
+		0 0 0 28px #ffffff08,
+		0 0 0 56px #ffffff06;
+	pointer-events: none;
+}
+
+.admin-dashboard .hero-copy {
+	position: relative;
+	min-width: 0;
+	max-width: 100%;
+}
+
+.admin-dashboard .home-banner h1 {
+	color: #fff;
+	font-size: clamp(21px, 3vw, 29px);
+}
+
+.admin-dashboard .home-banner p {
+	margin-top: 7px;
+	color: #e2e8f0;
+	font-size: 13px;
+}
+
+
+/* ========================================
+   パネル共通設定
+======================================== */
+
+.admin-dashboard .home-panel {
+	margin-bottom: 15px;
+	padding: 14px 18px;
+	border: 1px solid #e0e6ef;
+	border-radius: 16px;
+	box-shadow: 0 5px 18px #1a325408;
+}
+
+.admin-dashboard h2 {
+	color: #1e2d47;
+	font-size: 17px;
+}
+
+
+/* ========================================
+   統計情報カード
+======================================== */
+
+.admin-dashboard .home-stats {
+	gap: 10px;
+	margin-top: 12px;
+}
+
+.admin-dashboard .home-stat {
+	position: relative;
+	gap: 4px;
+	min-height: 113px;
+	padding: 12px 12px 10px;
+	background: #fff;
+	border: 1px solid #e4eaf2;
+	border-radius: 12px;
+	text-align: left;
+}
+
+/* 統計情報のアイコン */
+.admin-dashboard .stat-icon {
+	display: grid;
+	place-items: center;
+	width: 29px;
+	height: 29px;
+	margin-bottom: 2px;
+	background: #eaf1ff;
+	border-radius: 8px;
+	color: #2857bf;
+}
+
+.admin-dashboard .stat-icon svg {
+	width: 17px;
+	height: 17px;
+}
+
+/* 対戦数のアイコン */
+.admin-dashboard .stat-games .stat-icon {
+	background: #f1eaff;
+	color: #6944b2;
+}
+
+/* 勝率のアイコン */
+.admin-dashboard .stat-rate .stat-icon {
+	background: #e2f6ed;
+	color: #147d60;
+}
+
+/* 統計情報の項目名 */
+.admin-dashboard .home-stat-label {
+	color: #53637b;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* 統計情報の数値 */
+.admin-dashboard .home-stat-value {
+	color: #273548;
+	font-size: 27px;
+	line-height: 1.13;
+	overflow-wrap: anywhere;
+}
+
+/* 数値に付随する単位 */
+.admin-dashboard .home-stat-value small {
+	color: #63748b;
+	font-size: 12px;
+}
+
+
+/* ========================================
+   勝率メーター
+======================================== */
+
+.admin-dashboard .win-meter {
+	display: block;
+	width: 100%;
+	height: 5px;
+	margin-top: 3px;
+	background: #e6edf4;
+	border: none;
+	border-radius: 999px;
+	overflow: hidden;
+	appearance: none;
+}
+
+/* Chrome・Edge・Safari向け */
+.admin-dashboard .win-meter::-webkit-meter-bar {
+	background: #e6edf4;
+	border: 0;
+	border-radius: 999px;
+}
+
+.admin-dashboard .win-meter::-webkit-meter-optimum-value {
+	background: #17956e;
+	border-radius: 999px;
+}
+
+/* Firefox向け */
+.admin-dashboard .win-meter::-moz-meter-bar {
+	background: #17956e;
+	border-radius: 999px;
+}
+
+
+/* ========================================
+   セクション見出し
+======================================== */
+
+.admin-dashboard .home-section-heading {
+	margin-bottom: 10px;
+}
+
+.admin-dashboard .section-sub {
+	display: block;
+	margin-top: 3px;
+	color: #64748b;
+	font-size: 11px;
+}
+
+
+/* ========================================
+   対戦履歴への遷移リンク
+======================================== */
+
+.admin-dashboard .home-history-link {
+	padding: 6px 11px;
+	background: #f3f7ff;
+	border: 1px solid #dce6f8;
+	border-radius: 8px;
+	color: #2455aa;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* マウスホバー時 */
+.admin-dashboard .home-history-link:hover {
+	background: #e5edff;
+	text-decoration: none;
+}
+
+/* キーボード操作によるフォーカス時 */
+.admin-dashboard .home-history-link:focus-visible {
+	outline: 2px solid #2459cc;
+	outline-offset: 3px;
+}
+
+
+/* ========================================
+   対戦履歴テーブル
+======================================== */
+
+/* テーブルヘッダー */
+.admin-dashboard .home-history-table th {
+	background: #f0f4fa;
+	color: #53637b;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* セル共通設定 */
+.admin-dashboard .home-history-table th,
+.admin-dashboard .home-history-table td {
+	padding: 7px 12px;
+	border-bottom-color: #e9eef5;
+	line-height: 1.4;
+}
+
+/* データセル */
+.admin-dashboard .home-history-table td {
+	font-size: 13px;
+}
+
+/* 先頭列 */
+.admin-dashboard .home-history-table td:first-child {
+	color: #52627b;
+	font-variant-numeric: tabular-nums;
+}
+
+/* 最終行の下線を非表示 */
+.admin-dashboard .home-history-table tr:last-child td {
+	border-bottom: none;
+}
+
+/* マウスホバー時の行背景色 */
+.admin-dashboard .home-history-table tbody tr:hover {
+	background: #f8faff;
+}
+
+/* 対戦履歴が存在しない場合 */
+.admin-dashboard .home-history-table .home-empty {
+	padding: 24px 10px;
+	color: #64748b;
+}
+
+
+/* ========================================
+   対戦結果ラベル
+======================================== */
+
+/* ラベル共通設定 */
+.admin-dashboard .result-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	background: #edf1f6;
+	border-radius: 999px;
+	color: #46556d;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+/* ラベル左側の丸型インジケーター */
+.admin-dashboard .result-pill::before {
+	content: '';
+	width: 6px;
+	height: 6px;
+	background: currentColor;
+	border-radius: 50%;
+}
+
+/* 勝利 */
+.admin-dashboard .result-win {
+	background: #e0f5e9;
+	color: #10734f;
+}
+
+/* 敗北 */
+.admin-dashboard .result-lose {
+	background: #fce8ec;
+	color: #a53648;
+}
+
+/* 引き分け */
+.admin-dashboard .result-draw {
+	background: #eaf0f7;
+	color: #52617a;
+}
+
+
+/* ========================================
+   レスポンシブ対応
+======================================== */
+
+/* タブレット・スマートフォン向け */
+@media (max-width: 760px) {
+
+	.admin-dashboard .home-topbar {
+		padding-left: 52px;
+	}
+
+	.admin-dashboard .home-banner {
+		min-height: 88px;
+		padding: 16px 18px;
+	}
+
+	.admin-dashboard .home-panel {
+		padding: 13px;
+	}
+
+}
+
+/* 小型スマートフォン向け */
+@media (max-width: 360px) {
+
+	.admin-dashboard .home-page-name {
+		font-size: 18px;
+	}
+
+	.admin-dashboard .home-user-name {
+		font-size: 12px;
+	}
+
+}

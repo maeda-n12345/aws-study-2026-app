@@ -1,0 +1,600 @@
+
+/* ========================================
+   一般ユーザーホーム専用スタイル
+   共通CSS（home.css）の後に読み込むこと
+======================================== */
+
+
+/* ========================================
+   ページ全体
+======================================== */
+
+body.user-home-page {
+    background: #f0f4fa;
+    color: #17243b;
+}
+
+main.user-dashboard {
+    --home-accent: #2459cc;
+
+    max-width: 1140px;
+    padding-top: 10px;
+}
+
+
+/* ========================================
+   ヘッダー
+======================================== */
+
+.user-dashboard .home-topbar {
+    min-height: 46px;
+    margin-bottom: 12px;
+}
+
+.user-dashboard .home-page-name {
+    color: #17243b;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.user-dashboard .home-user-name {
+    min-width: 0;
+    color: #53637b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* ========================================
+   ウェルカムバナー
+======================================== */
+
+.user-dashboard .home-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 96px;
+    margin-bottom: 15px;
+    padding: 20px 26px;
+    background: linear-gradient(110deg, #243b62 0%, #36598f 100%);
+    border-radius: 17px;
+    box-shadow: 0 6px 16px #1c3b7914;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* バナー右側の円形装飾 */
+.user-dashboard .home-banner::after {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: -35px;
+    z-index: -1;
+    width: 260px;
+    height: 260px;
+    border: 1px solid #ffffff20;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 28px #ffffff08,
+        0 0 0 56px #ffffff06;
+    pointer-events: none;
+}
+
+.hero-copy {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.user-dashboard .home-banner h1 {
+    color: #fff;
+    font-size: clamp(21px, 3vw, 29px);
+}
+
+.user-dashboard .home-banner p {
+    margin-top: 7px;
+    color: #dce8ff;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   パネル共通設定
+======================================== */
+
+.user-dashboard .home-panel {
+    margin-bottom: 15px;
+    padding: 14px 18px;
+    border: 1px solid #e0e6ef;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px #1a325408;
+}
+
+.user-dashboard h2 {
+    color: #1e2d47;
+    font-size: 17px;
+}
+
+
+/* ========================================
+   統計情報カード
+======================================== */
+
+.user-dashboard .home-stats {
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.user-dashboard .home-stat {
+    position: relative;
+    gap: 4px;
+    min-height: 113px;
+    padding: 12px 12px 10px;
+    background: #fff;
+    border: 1px solid #e4eaf2;
+    border-radius: 12px;
+    text-align: left;
+}
+
+/* 統計情報のアイコン */
+.user-dashboard .stat-icon {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    margin-bottom: 2px;
+    background: #eaf1ff;
+    border-radius: 8px;
+    color: #2857bf;
+}
+
+.stat-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* 勝利数のアイコン */
+.user-dashboard .stat-wins .stat-icon {
+    background: #fff2d5;
+    color: #936016;
+}
+
+/* 勝率のアイコン */
+.user-dashboard .stat-rate .stat-icon {
+    background: #e2f6ed;
+    color: #147d60;
+}
+
+/* プレイ日数のアイコン */
+.user-dashboard .stat-days .stat-icon {
+    background: #f1eaff;
+    color: #6944b2;
+}
+
+/* 統計情報の項目名 */
+.user-dashboard .home-stat-label {
+    color: #53637b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* 統計情報の数値 */
+.user-dashboard .home-stat-value {
+    color: #172b50;
+    font-size: 27px;
+    line-height: 1.13;
+    overflow-wrap: anywhere;
+}
+
+/* 数値に付随する単位 */
+.user-dashboard .home-stat-value small {
+    color: #63748b;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   勝率メーター
+======================================== */
+
+.win-meter {
+    display: block;
+    width: 100%;
+    height: 5px;
+    margin-top: 3px;
+    background: #e6edf4;
+    border: none;
+    border-radius: 999px;
+    overflow: hidden;
+    appearance: none;
+}
+
+/* Chrome・Edge・Safari向け */
+.win-meter::-webkit-meter-bar {
+    background: #e6edf4;
+    border: 0;
+    border-radius: 999px;
+}
+
+.win-meter::-webkit-meter-optimum-value {
+    background: #17956e;
+    border-radius: 999px;
+}
+
+/* Firefox向け */
+.win-meter::-moz-meter-bar {
+    background: #17956e;
+    border-radius: 999px;
+}
+
+
+/* ========================================
+   セクション見出し
+======================================== */
+
+.user-dashboard .home-section-heading {
+    margin-bottom: 10px;
+}
+
+.section-sub {
+    display: block;
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+
+/* ========================================
+   対戦履歴への遷移リンク
+======================================== */
+
+.user-dashboard .home-history-link {
+    padding: 6px 11px;
+    background: #f3f7ff;
+    border: 1px solid #dce6f8;
+    border-radius: 8px;
+    color: #2455aa;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* マウスホバー時 */
+.user-dashboard .home-history-link:hover {
+    background: #e5edff;
+    text-decoration: none;
+}
+
+/* キーボード操作によるフォーカス時 */
+.user-dashboard .home-history-link:focus-visible {
+    outline: 2px solid #2459cc;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   対戦履歴テーブル
+======================================== */
+
+/* テーブルヘッダー */
+.user-dashboard .home-history-table th {
+    background: #f0f4fa;
+    color: #53637b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* セル共通設定 */
+.user-dashboard .home-history-table th,
+.user-dashboard .home-history-table td {
+    padding: 7px 12px;
+    border-bottom-color: #e9eef5;
+    line-height: 1.4;
+}
+
+/* データセル */
+.user-dashboard .home-history-table td {
+    font-size: 13px;
+}
+
+/* 先頭列 */
+.user-dashboard .home-history-table td:first-child {
+    color: #52627b;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 最終行の下線を非表示 */
+.user-dashboard .home-history-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* マウスホバー時の行背景色 */
+.user-dashboard .home-history-table tbody tr:hover {
+    background: #f8faff;
+}
+
+
+/* ========================================
+   対戦結果ラベル
+======================================== */
+
+/* ラベル共通設定 */
+.result-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: #edf1f6;
+    border-radius: 999px;
+    color: #46556d;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ラベル左側の丸型インジケーター */
+.result-pill::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+/* 勝利 */
+.result-win {
+    background: #e0f5e9;
+    color: #10734f;
+}
+
+/* 敗北 */
+.result-lose {
+    background: #fce8ec;
+    color: #a53648;
+}
+
+/* 引き分け */
+.result-draw {
+    background: #eaf0f7;
+    color: #52617a;
+}
+
+/* 対戦履歴が存在しない場合 */
+.user-dashboard .home-history-table .home-empty {
+    padding: 24px 10px;
+    color: #64748b;
+}
+
+
+/* ========================================
+   レスポンシブ対応
+======================================== */
+
+/* タブレット・スマートフォン向け */
+@media (max-width: 760px) {
+    .user-dashboard .home-topbar {
+        padding-left: 52px;
+    }
+
+    .user-dashboard .home-banner {
+        min-height: 88px;
+        padding: 16px 18px;
+    }
+
+    .user-dashboard .home-panel {
+        padding: 13px;
+    }
+}
+
+/* 小型スマートフォン向け */
+@media (max-width: 360px) {
+    .user-dashboard .home-page-name {
+        font-size: 18px;
+    }
+
+    .user-dashboard .home-user-name {
+        font-size: 12px;
+    }
+}
+
+
+/* ========================================
+   ゲーム選択セクション
+======================================== */
+
+.user-dashboard .home-game-section {
+    margin-bottom: 15px;
+}
+
+/* ゲーム選択カードの配置 */
+.user-dashboard .home-game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+
+/* ========================================
+   ゲーム選択カード
+======================================== */
+
+/* カード共通設定 */
+.user-dashboard .home-game-card {
+    --game-tint: #eaf1ff;
+    --game-ring: #d5e4fb;
+
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #e0e6ef;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px #1a325408;
+    color: #17243b;
+    text-decoration: none;
+    overflow: hidden;
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+}
+
+/* あっち向いてホイの配色 */
+.user-dashboard .game-lookoverthere {
+    --game-tint: #e7f5ee;
+    --game-ring: #d2ebdf;
+}
+
+/* ハイアンドローの配色 */
+.user-dashboard .game-highlow {
+    --game-tint: #f1ecfa;
+    --game-ring: #e3daf4;
+}
+
+
+/* ========================================
+   ゲームカードの画像エリア
+======================================== */
+
+.user-dashboard .home-game-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 76px;
+    background: var(--game-tint);
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* ゲームアイコンの背景装飾 */
+.user-dashboard .home-game-art::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 60px;
+    height: 60px;
+    background: var(--game-ring);
+    border-radius: 50%;
+    box-shadow: 0 0 0 12px #ffffff45;
+}
+
+/* ゲームアイコン */
+.user-dashboard .home-game-art img {
+    display: block;
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+
+/* ========================================
+   ゲームカードのコンテンツ
+======================================== */
+
+.user-dashboard .home-game-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px 12px;
+}
+
+/* ゲーム名 */
+.user-dashboard .home-game-content h3 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* ゲームの説明文 */
+.user-dashboard .home-game-content p {
+    margin: 0 0 3px;
+    color: #52627b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ゲーム画面への遷移ボタン */
+.user-dashboard .home-game-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: auto;
+    padding: 7px 10px;
+    background: #345ca9;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   ゲームカードの操作時スタイル
+======================================== */
+
+/* カードのマウスホバー時 */
+.user-dashboard a.home-game-card:hover {
+    transform: translateY(-3px);
+    border-color: #b8c9e7;
+    box-shadow: 0 8px 18px #1a325418;
+}
+
+/* マウスホバー時のボタン背景色 */
+.user-dashboard a.home-game-card:hover .home-game-action {
+    background: #274780;
+}
+
+/* キーボード操作によるフォーカス時 */
+.user-dashboard a.home-game-card:focus-visible {
+    outline: 2px solid #2459cc;
+    outline-offset: 3px;
+}
+
+/* ゲームが利用できない場合 */
+.user-dashboard .is-unavailable .home-game-action {
+    background: #e9edf3;
+    color: #52627b;
+}
+
+
+/* ========================================
+   ゲームカードのレスポンシブ対応
+======================================== */
+
+/* スマートフォン向け */
+@media (max-width: 620px) {
+    .user-dashboard .home-game-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .user-dashboard .home-game-card {
+        flex-direction: row;
+    }
+
+    .user-dashboard .home-game-art {
+        flex-shrink: 0;
+        width: 88px;
+        height: auto;
+        min-height: 100%;
+    }
+}
+
+
+/* ========================================
+   アクセシビリティ対応
+======================================== */
+
+/* アニメーションの軽減設定が有効な場合 */
+@media (prefers-reduced-motion: reduce) {
+    .user-dashboard .home-game-card {
+        transition: none;
+    }
+
+    .user-dashboard a.home-game-card:hover {
+        transform: none;
+    }
+}

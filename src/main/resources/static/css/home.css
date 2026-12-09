@@ -1,0 +1,278 @@
+
+/* ========================================
+   ホーム画面共通スタイル
+   既存の共通CSS・サイドメニューは変更しない
+======================================== */
+
+
+/* ========================================
+   ページ全体
+======================================== */
+
+main.home-dashboard {
+    --home-accent: #4a90e2;
+
+    display: block;
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding: 12px 32px 20px;
+}
+
+/* 管理者ホームのアクセントカラー */
+main.home-admin {
+    --home-accent: #334155;
+}
+
+
+/* ========================================
+   ヘッダー
+======================================== */
+
+.home-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+    margin-bottom: 10px;
+    padding-left: 44px;
+}
+
+/* ページ名 */
+.home-page-name {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* ログインユーザー名 */
+.home-user-name {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   ウェルカムバナー
+======================================== */
+
+.home-banner {
+    margin-bottom: 14px;
+    padding: 16px 24px;
+    background: var(--home-accent);
+    border-radius: 14px;
+    color: white;
+}
+
+
+/* ========================================
+   見出し・説明文
+======================================== */
+
+/* 見出し共通設定 */
+.home-dashboard h1,
+.home-dashboard h2 {
+    margin: 0;
+    text-align: left;
+}
+
+/* メイン見出し */
+.home-dashboard h1 {
+    font-size: 24px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* セクション見出し */
+.home-dashboard h2 {
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+/* バナー内の説明文 */
+.home-banner p {
+    margin: 6px 0 0;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   パネル共通設定
+======================================== */
+
+.home-panel {
+    margin-bottom: 14px;
+    padding: 16px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ========================================
+   統計情報カード
+======================================== */
+
+/* 一般ユーザーホームのカード配置 */
+.home-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+/* 管理者ホームのカード配置 */
+.home-admin .home-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 統計情報カードの共通設定 */
+.home-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 10px;
+    background: #f5f7fa;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* 統計情報の項目名 */
+.home-stat-label {
+    font-size: 14px;
+}
+
+/* 統計情報の数値 */
+.home-stat-value {
+    color: var(--home-accent);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 数値に付随する単位 */
+.home-stat-value small {
+    color: #333;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* 統計情報の補足説明 */
+.home-note {
+    margin: 10px 0 0;
+    color: #666;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   セクション見出し
+======================================== */
+
+.home-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+
+/* ========================================
+   対戦履歴への遷移リンク
+======================================== */
+
+.home-history-link {
+    color: #245e9f;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+/* マウスホバー時 */
+.home-history-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   対戦履歴テーブル
+======================================== */
+
+/* テーブルの横スクロール */
+.home-table-scroll {
+    overflow-x: auto;
+}
+
+/* テーブル共通設定 */
+.home-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* セル共通設定 */
+.home-history-table th,
+.home-history-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* テーブルヘッダー */
+.home-history-table th {
+    background: #f5f7fa;
+    font-size: 14px;
+}
+
+/* 対戦履歴が存在しない場合 */
+.home-history-table .home-empty {
+    padding: 16px 12px;
+    color: #666;
+    text-align: center;
+}
+
+
+/* ========================================
+   レスポンシブ対応
+======================================== */
+
+/* タブレット・スマートフォン向け */
+@media (max-width: 760px) {
+
+    main.home-dashboard {
+        padding: 12px 16px 20px;
+    }
+
+    .home-topbar {
+        padding-left: 52px;
+    }
+
+    /* 統計情報カードを2列で表示 */
+    .home-stats,
+    .home-admin .home-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-panel,
+    .home-banner {
+        padding: 16px;
+    }
+
+    .home-dashboard h1 {
+        font-size: 23px;
+    }
+
+}
+
+/* 小型スマートフォン向け */
+@media (max-width: 360px) {
+
+    /* 統計情報カードを1列で表示 */
+    .home-stats,
+    .home-admin .home-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
