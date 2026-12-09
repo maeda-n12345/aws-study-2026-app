@@ -90,8 +90,50 @@ public class HistoryService {
 
 		//条件に合致する 全履歴を取得し、HistoryRow型のリストに格納する
 		List<HistoryRow> rows = repository.findPage(userId, gameType, offset, size);
+		
+		for (HistoryRow row : rows) {
+		    row.setParentCard(
+		        formatCard(row.getParentCardSuit(), row.getParentCardRank())
+		    );
+
+		    row.setChildCard(
+		        formatCard(row.getChildCardSuit(), row.getChildCardRank())
+		    );
+		}
 
 		return new HistoryPage(rows, safePage, size, totalCount);
+	}
+	
+	/**
+	 * トランプのスートとランクを表示用の文字列に変換する。<br>
+	 * 
+	 * @param suit スート番号
+	 * @param rank ランク番号
+	 * @return カードの表示文字列
+	 */
+	private String formatCard(Integer suit, Integer rank) {
+		
+		if (suit == null || rank == null) {
+		    return "";
+		}
+
+	    String suitMark = switch (suit) {
+	        case 1 -> "♠";
+	        case 2 -> "♦";
+	        case 3 -> "♣";
+	        case 4 -> "♥";
+	        default -> "?";
+	    };
+
+	    String rankText = switch (rank) {
+	        case 1  -> "A";
+	        case 11 -> "J";
+	        case 12 -> "Q";
+	        case 13 -> "K";
+	        default -> String.valueOf(rank);
+	    };
+
+	    return suitMark + rankText;
 	}
 
 }
