@@ -36,14 +36,10 @@ public class HistoryService {
 	 *  ログインユーザーが参照できる履歴を取得する
 	 */
 	public HistoryPage findPage(LoginUserDetails loginUser, GameType gameType, int page, int size) {
-		// ログインしたユーザが ROLE_ADMIN を持っているか判定する
-		boolean isAdmin = loginUser.getAuthorities().stream()
-				.anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
-
 		Long userId;
 
 		// ログインユーザーの権限をチェックする
-		if (isAdmin) {
+		if (loginUser.isAdmin()) {
 			// 管理者は全ユーザーの履歴を検索する
 			userId = null;
 		} else {

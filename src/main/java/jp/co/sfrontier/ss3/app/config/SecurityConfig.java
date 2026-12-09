@@ -10,6 +10,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+import jp.co.sfrontier.ss3.app.auth.domain.UserRole;
 import jp.co.sfrontier.ss3.app.auth.service.UserDetailsServiceImpl;
 
 /**
@@ -41,13 +42,13 @@ public class SecurityConfig {
 				.requestMatchers("/login", "/register", "/changePassword", "/css/**", "/js/**", "/images/**").permitAll()
 
 				// 管理ユーザのみアクセス可能(ユーザ管理画面)
-				.requestMatchers("/user/**").hasRole("ADMIN")
+				.requestMatchers("/user/**").hasRole(UserRole.ADMIN.name())
 
 				// 一般ユーザのみアクセス可能
-				.requestMatchers("/janken/**","/lookoverthere/**").hasRole("USER")
+				.requestMatchers("/janken/**","/lookoverthere/**","/statistics/**").hasRole(UserRole.USER.name())
 
 				// 管理ユーザも一般ユーザもアクセス可能(履歴画面)
-				.requestMatchers("/history").hasAnyRole("USER", "ADMIN")
+				.requestMatchers("/history").hasAnyRole(UserRole.USER.name(), UserRole.ADMIN.name())
 				
 				// 画面表示を確認するために一時的にアクセスを許可
 				.requestMatchers("/test/**").permitAll()

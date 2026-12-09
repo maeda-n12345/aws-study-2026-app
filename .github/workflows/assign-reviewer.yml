@@ -1,0 +1,112 @@
+# PR作成時に「これまでのレビュー件数がいちばん少ない人」をレビュアーに自動指定する
+# 置き場所: .github/workflows/assign-reviewer.yml
+name: Assign reviewer (least loaded)
+
+on:
+  pull_request:
+    types: [opened, ready_for_review]
+
+permissions:
+  pull-requests: write
+
+# 同時にPRが出ても順番に処理する（同じ人に偏らないように）
+concurrency:
+  group: assign-reviewer
+  cancel-in-progress: false
+
+jobs:
+  assign:
+    # 下書き(Draft)PRのときは割り当てない
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            // ===== ここだけ自分たちに合わせて書き換える =====
+            // メンバーのGitHubユーザー名
+            const members = [
+              'Aoto315', 'ka-zushi', 'kashima31', 'Masayoshi-05',
+              'Reo0414', 'sakuraM25220266', 'maeda-n12345',
+            ];
+            // この日以降に作られたPRだけ数える（集計をリセットしたいときに変える）
+            const countSince = new Date('2026-11-01T00:00:00+09:00');
+            // ================================================
+
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const author = pr.user.login;
+
+            // すでにレビュアーが付いているPRには何もしない（手動で付けた場合など）
+            if (pr.requested_reviewers && pr.requested_reviewers.length > 0) {
+              core.info('すでにレビュアーが付いているのでスキップ');
+              return;
+            }
+
+            // すでに誰かがレビュー済みのPRにも何もしない
+            // （レビュー後にDraftに戻して、また Ready for review にした場合など）
+            const currentReviews = await github.paginate(github.rest.pulls.listReviews, {
+              owner, repo, pull_number: pr.number, per_page: 100,
+            });
+            if (currentReviews.some(r => r.user && r.user.login !== author)) {
+              core.info('すでにレビュー済みなのでスキップ');
+              return;
+            }
+
+            // 各メンバーのレビュー件数を0で初期化
+            const counts = Object.fromEntries(members.map(m => [m, 0]));
+
+            // これまでのPRを全部取得（オープン・クローズ両方）
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner, repo, state: 'all', per_page: 100,
+            });
+
+            for (const p of pulls) {
+              if (p.number === pr.number) continue;
+              if (new Date(p.created_at) < countSince) continue;
+
+              // 「レビュー依頼中の人」＋「実際にレビューした人」を、そのPRの担当者とみなす
+              const assigned = new Set(
+                (p.requested_reviewers || []).map(u => u.login)
+              );
+              const reviews = await github.paginate(github.rest.pulls.listReviews, {
+                owner, repo, pull_number: p.number, per_page: 100,
+              });
+              for (const r of reviews) {
+                if (r.user) assigned.add(r.user.login);
+              }
+              assigned.delete(p.user.login); // 自分のPRへのコメントは数えない
+
+              for (const login of assigned) {
+                if (login in counts) counts[login] += 1;
+              }
+            }
+
+            core.info('現在のレビュー件数: ' + JSON.stringify(counts));
+
+            // 作成者以外を「件数が少ない順（同数ならランダム）」に並べる
+            const candidates = members
+              .filter(m => m !== author)
+              .map(m => ({ m, count: counts[m], r: Math.random() }))
+              .sort((a, b) => a.count - b.count || a.r - b.r);
+
+            // 上から順に依頼してみて、依頼できなかった人（Collaborator未承認など）は飛ばす
+            const skipped = [];
+            for (const { m, count } of candidates) {
+              try {
+                await github.rest.pulls.requestReviewers({
+                  owner, repo,
+                  pull_number: pr.number,
+                  reviewers: [m],
+                });
+                core.info(`${author} のPR #${pr.number} → レビュアーは ${m}（件数 ${count}）`);
+                if (skipped.length > 0) {
+                  core.warning(`依頼できなかった人: ${skipped.join(', ')}（Collaboratorの招待を承認しているか確認）`);
+                }
+                return;
+              } catch (e) {
+                core.info(`${m} には依頼できなかった: ${e.message}`);
+                skipped.push(m);
+              }
+            }
+            core.setFailed(`誰にもレビューを依頼できなかった: ${skipped.join(', ')}`);
