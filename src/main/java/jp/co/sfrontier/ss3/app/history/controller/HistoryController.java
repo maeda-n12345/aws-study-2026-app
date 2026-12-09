@@ -37,7 +37,7 @@ public class HistoryController {
 	 * 対戦履歴一覧画面を表示する。
 	 *
 	 * <p>
-	 * URLパラメータで指定された tab（all / janken / acchi）および page をもとに、
+	 * URLパラメータで指定された tab（all / janken / acchi/highandlow）および page をもとに、
 	 * 対象となる履歴をページング（1ページ20件）して取得する。
 	 * </p>
 	 *
@@ -61,9 +61,11 @@ public class HistoryController {
 		int size = 20;
 
 		// URLのタブ名を、Serviceへ渡すゲーム種別に変換する
+		
 		GameType gameType = switch (tab) {
 		case "janken" -> GameType.JANKEN;
 		case "acchi" -> GameType.LOOKOVERTHERE;
+		case "highandlow" -> GameType.HIGHANDLOW;
 		default -> null;
 		};
 
