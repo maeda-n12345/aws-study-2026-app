@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.co.sfrontier.ss3.app.home.repository.mybatis.HomeMapper">
+    <resultMap id="userStatsMap" type="jp.co.sfrontier.ss3.app.home.dto.UserHomeStats">
+        <result column="total_games" property="totalGames" />
+        <result column="total_wins" property="totalWins" />
+        <result column="monthly_play_days" property="monthlyPlayDays" />
+    </resultMap>
+
+    <!-- COUNT は対象データが存在しない場合も 0 を返す。 -->
+    <select id="findUserStats" resultMap="userStatsMap">
+        SELECT
+            COUNT(*) AS total_games,
+            COUNT(CASE WHEN result_id = #{winResultId} THEN 1 END) AS total_wins,
+            COUNT(DISTINCT CASE
+                WHEN execute_datetime &gt;= #{monthStart}
+                 AND execute_datetime &lt; #{nextMonthStart}
+                THEN CAST(execute_datetime AS DATE)
+            END) AS monthly_play_days
+        FROM result_history_tbl
+        WHERE user_id = #{userId}
+    </select>
+
+    <resultMap id="adminStatsMap" type="jp.co.sfrontier.ss3.app.home.dto.AdminHomeStats">
+        <result column="registered_users" property="registeredUsers" />
+        <result column="total_games" property="totalGames" />
+        <result column="average_win_rate" property="averageWinRate" />
+    </resultMap>
+
+    <resultMap id="adminHistoryMap" type="jp.co.sfrontier.ss3.app.history.dto.HistoryRow">
+        <result column="execute_datetime_text" property="executeDatetime" />
+        <result column="user_name" property="userName" />
+        <result column="game_type_name" property="gameTypeName" />
+        <result column="opponent_name" property="opponent" />
+        <result column="result_name" property="result" />
+    </resultMap>
+
+    <!-- CPU (ID=0) と管理者 (ユーザ名 admin) を除外する。現行の認証仕様に合わせる。 -->
+    <sql id="generalUserCondition">
+        u.user_id &lt;&gt; 0 AND u.user_name &lt;&gt; 'admin'
+    </sql>
+
+    <!-- 一般ユーザごとに集計してから、勝率を平均する。未対戦者は平均から除外する。 -->
+    <select id="findAdminStats" resultMap="adminStatsMap">
+        SELECT
+            COUNT(*) AS registered_users,
+            COALESCE(SUM(h.games), 0) AS total_games,
+            COALESCE(AVG(CASE WHEN h.games &gt; 0 THEN
+                CAST(100.0 * h.wins AS DECIMAL(30, 12)) / h.games
+            END), 0) AS average_win_rate
+        FROM user_information_tbl u
+        LEFT JOIN (
+            SELECT user_id, COUNT(*) AS games,
+                   COUNT(CASE WHEN result_id = #{winResultId} THEN 1 END) AS wins
+            FROM result_history_tbl
+            GROUP BY user_id
+        ) h ON h.user_id = u.user_id
+        WHERE <include refid="generalUserCondition" />
+    </select>
+
+    <!-- 既存の履歴画面の検索条件は変更せず、ホームだけ一般ユーザに絞り込む。 -->
+    <select id="findAdminRecentHistory" resultMap="adminHistoryMap">
+        SELECT TO_CHAR(rh.execute_datetime, 'YYYY/MM/DD HH24:MI') AS execute_datetime_text,
+               u.user_name AS user_name, gt.game_name AS game_type_name,
+               o.user_name AS opponent_name, r.result_name AS result_name
+        FROM result_history_tbl rh
+        INNER JOIN user_information_tbl u ON rh.user_id = u.user_id
+        INNER JOIN user_information_tbl o ON rh.opponent = o.user_id
+        INNER JOIN game_type_mst gt ON rh.game_type_id = gt.game_type_id
+        INNER JOIN result_mst r ON rh.result_id = r.result_id
+        WHERE <include refid="generalUserCondition" />
+        ORDER BY rh.execute_datetime DESC, rh.history_id DESC
+        OFFSET 0 ROWS FETCH NEXT #{limit} ROWS ONLY
+    </select>
+</mapper>
