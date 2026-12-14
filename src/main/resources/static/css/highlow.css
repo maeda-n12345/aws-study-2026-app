@@ -1,0 +1,212 @@
+.layout:has(> main.highlow) {
+	height: auto;
+	max-height: none;
+	overflow: visible;
+}
+
+.highlow {
+	box-sizing: border-box;
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	align-items: stretch;
+	justify-content: flex-start;
+	width: 720px;
+	max-width: 720px;
+	min-width: 0;
+	margin: 24px auto;
+	padding: 32px 32px 36px;
+	text-align: center;
+	background: rgb(255, 255, 255);
+	border-radius: 16px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.highlow [hidden] {
+	display: none !important;
+}
+
+.highlow h1 {
+	margin: 0 0 24px;
+	text-align: center;
+	font-size: 30px;
+	line-height: 42px;
+}
+
+.highlow-card {
+	margin: 0;
+}
+
+.highlow-card canvas {
+	display: block;
+	width: 132px;
+	height: auto;
+	margin: 0 auto;
+	border-radius: 0.65;
+	background: rgb(255, 255, 255);
+	box-shadow: 0 4px 12px rgb(64, 0, 64);
+}
+
+.highlow-card figcaption {
+	margin-top: 8px;
+	font-weight: 700;
+}
+
+.highlow-rules {
+	margin: 16px 0;
+	line-height: 26px;
+}
+
+.highlow-rules p,
+#highlow-result p {
+	margin: 6px 0;
+}
+
+.highlow-order {
+	font-size: 14px;
+}
+
+#highlow-options {
+	box-sizing: border-box;
+	max-width: 360px;
+	min-width: 0;
+	margin: 0 auto;
+	padding: 8px 16px 16px;
+	border: 1px solid rgb(0, 128, 128);
+	border-radius: 10px;
+	text-align: left;
+}
+
+#highlow-options legend {
+	padding: 0 8px;
+	font-weight: 700;
+}
+
+#highlow-options label {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	min-height: 36px;
+	cursor: pointer;
+}
+
+.highlow-submit {
+	margin-top: 12px;
+	text-align: center;
+}
+
+.highlow button {
+	box-sizing: border-box;
+	min-width: 200px;
+	min-height: 48px;
+	padding: 10px 18px;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: rgb(0, 128, 0);
+	color: rgb(255, 255, 255);
+	font: inherit;
+	font-size: 18px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.highlow button:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+
+.highlow :focus-visible {
+	outline: 3px solid rgb(255, 128, 64);
+	outline-offset: 3px;
+}
+
+.highlow-pair {
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+	margin-bottom: 16px;
+}
+
+#highlow-outcome {
+	margin: 10px 0 16px;
+	color: rgb(255, 0, 0);
+	font-size: 28px;
+}
+
+/* 結果画面の「する」「やめる」*/
+#highlow-result .highlow-result-actions {
+	display: block;
+	margin-top: 12px;
+}
+
+#highlow-result form {
+	margin: 0;
+}
+
+#highlow-result form+form {
+	margin-top: 12px;
+}
+
+#highlow-result form button {
+	width: 160px;
+	min-width: 0;
+	min-height: 40px;
+	padding: 6px 16px;
+	font-size: 16px;
+	line-height: 24px;
+}
+
+#highlow-result form+form button {
+	background-color: #e5e7eb;
+	color: #111827;
+}
+
+#highlow-next {
+	margin-top: 12px;
+}
+
+.highlow-status {
+	margin: 12px 0 6px;
+}
+
+.highlow-status:empty {
+	display: none;
+}
+
+@media (max-width: 760px) {
+	.highlow {
+		width: auto;
+		margin: 16px;
+		padding: 24px 20px 28px;
+	}
+}
+
+@media (max-width: 440px) {
+	.highlow {
+		margin: 10px;
+		padding: 20px 12px 24px;
+	}
+
+	.highlow h1 {
+		margin-bottom: 20px;
+		font-size: 24px;
+		line-height: 34px;
+	}
+
+	.highlow-card canvas {
+		width: 100px;
+	}
+
+	.highlow-pair {
+		gap: 14px;
+	}
+
+	#highlow-options {
+		padding-right: 10px;
+		padding-left: 10px;
+	}
+
+	.highlow button {
+		min-width: 168px;
+	}
+}

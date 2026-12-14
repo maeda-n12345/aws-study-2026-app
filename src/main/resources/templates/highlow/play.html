@@ -1,77 +1,92 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ハイアンドロー</title>
-  <link rel="stylesheet" th:href="@{/css/base.css}">
-  <link rel="stylesheet" th:href="@{/css/layout.css}">
-  <link rel="stylesheet" th:href="@{/css/sidebar.css}">
-  <link rel="stylesheet" th:href="@{/css/highlow.css}">
-  <meta th:if="${_csrf != null}" name="_csrf" th:content="${_csrf.token}">
-  <meta th:if="${_csrf != null}" name="_csrf_header" th:content="${_csrf.headerName}">
-  <script th:src="@{/js/sidebar.js}" defer></script>
-  <script th:src="@{/js/highlow.js}" defer></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>ハイアンドロー</title>
+	<link rel="stylesheet" th:href="@{/css/base.css}">
+	<link rel="stylesheet" th:href="@{/css/layout.css}">
+	<link rel="stylesheet" th:href="@{/css/sidebar.css}">
+	<link rel="stylesheet" th:href="@{/css/highlow.css}">
+	<meta th:if="${_csrf != null}" name="_csrf" th:content="${_csrf.token}">
+	<meta th:if="${_csrf != null}" name="_csrf_header" th:content="${_csrf.headerName}">
+	<script th:src="@{/js/sidebar.js}" defer></script>
+	<script th:src="@{/js/highlow.js}" defer></script>
 </head>
+
 <body>
-  <div class="layout">
-    <div id="overlay" class="overlay"></div>
-    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+	<div class="layout">
+		<div id="overlay" class="overlay"></div>
+		<div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
-    <main class="highlow">
-      <h1>ハイアンドロー</h1>
+		<main class="highlow">
+			<h1>ハイアンドロー</h1>
 
-      <section id="highlow-play" aria-label="予想画面">
-        <figure class="highlow-card">
-          <canvas id="highlow-parent-card" width="256" height="352" role="img"
-            aria-label="親カード"
-            th:attr="data-suit=${dealerCard.suit().name()},data-label=${dealerCard.getLabel()}"></canvas>
-          <figcaption>親</figcaption>
-        </figure>
+			<section id="highlow-play" aria-label="予想画面">
+				<figure class="highlow-card">
+					<canvas id="highlow-parent-card" width="256" height="352" role="img" aria-label="親カード"
+						th:attr="data-suit=${dealerCard.suit().name()},data-label=${dealerCard.getLabel()}"></canvas>
+					<figcaption>親</figcaption>
+				</figure>
 
-        <div class="highlow-rules">
-          <p>あなたの手札はこれより大きい？ 小さい？ 等しい？</p>
-          <p>予想が当たれば勝利！</p>
-          <p class="highlow-order">（小）2, 3, 4, … 10, J, Q, K, A（大）</p>
-        </div>
+				<div class="highlow-rules">
+					<p>あなたの手札はこれより大きい？ 小さい？ 等しい？</p>
+					<p>予想が当たれば勝利！</p>
+					<p class="highlow-order">（小）2, 3, 4, … 10, J, Q, K, A（大）</p>
+				</div>
 
-        <form id="highlow-form" method="post" th:action="@{/highlow/play}">
-          <fieldset id="highlow-options" disabled>
-            <legend>予想を以下から選択</legend>
-            <label><input type="radio" name="prediction" value="HIGH" required> 大きい</label>
-            <label><input type="radio" name="prediction" value="LOW"> 小さい</label>
-            <label><input type="radio" name="prediction" value="EQUAL"> 等しい</label>
-            <div class="highlow-submit"><button type="submit">決定</button></div>
-          </fieldset>
-        </form>
-      </section>
+				<form id="highlow-form" method="post" th:action="@{/highlow/play}">
+					<fieldset id="highlow-options" disabled>
+						<legend>予想を以下から選択</legend>
+						<label><input type="radio" name="prediction" value="HIGH" required> 大きい</label>
+						<label><input type="radio" name="prediction" value="LOW"> 小さい</label>
+						<label><input type="radio" name="prediction" value="EQUAL"> 等しい</label>
+						<div class="highlow-submit"><button type="submit">勝負！</button></div>
+					</fieldset>
+				</form>
+			</section>
 
-      <section id="highlow-result" aria-label="対戦結果" hidden>
-        <div class="highlow-pair">
-          <figure class="highlow-card">
-            <canvas id="highlow-result-parent" width="256" height="352" role="img" aria-label="親のカード"></canvas>
-            <figcaption>親</figcaption>
-          </figure>
-          <figure class="highlow-card">
-            <canvas id="highlow-result-player" width="256" height="352" role="img" aria-label="あなたのカード"></canvas>
-            <figcaption>あなた</figcaption>
-          </figure>
-        </div>
-        <p id="highlow-drawn"></p>
-        <p id="highlow-verdict"></p>
-        <h2 id="highlow-outcome" tabindex="-1"></h2>
-        <p id="highlow-continue"></p>
-        <form method="get" th:action="@{/highlow/play}">
-          <button id="highlow-next" type="submit">する</button>
-        </form>
-      </section>
+			<section id="highlow-result" aria-label="対戦結果" hidden>
+				<div class="highlow-pair">
+					<figure class="highlow-card">
+						<canvas id="highlow-result-parent" width="256" height="352" role="img"
+							aria-label="親のカード"></canvas>
+						<figcaption>親</figcaption>
+					</figure>
+					<figure class="highlow-card">
+						<canvas id="highlow-result-player" width="256" height="352" role="img"
+							aria-label="あなたのカード"></canvas>
+						<figcaption>あなた</figcaption>
+					</figure>
+				</div>
+				<p id="highlow-drawn"></p>
+				<p id="highlow-verdict"></p>
+				<h2 id="highlow-outcome" tabindex="-1"></h2>
 
-      <p id="highlow-status" class="highlow-status" role="status"></p>
-      <form method="get" th:action="@{/highlow/play}">
-        <button id="highlow-recover" type="submit" hidden>親カードを取得し直す</button>
-      </form>
-      <noscript><p>プレイするにはJavaScriptを有効にしてください。</p></noscript>
-    </main>
-  </div>
+				<p id="highlow-continue"></p>
+
+				<div class="highlow-result-actions">
+					<form method="get" th:action="@{/highlow/play}">
+						<button id="highlow-next" type="submit">する</button>
+					</form>
+
+					<form method="get" th:action="@{/home}">
+						<button type="submit">やめる</button>
+					</form>
+				</div>
+
+			</section>
+
+			<p id="highlow-status" class="highlow-status" role="status"></p>
+			<form method="get" th:action="@{/highlow/play}">
+				<button id="highlow-recover" type="submit" hidden>親カードを取得し直す</button>
+			</form>
+			<noscript>
+				<p>プレイするにはJavaScriptを有効にしてください。</p>
+			</noscript>
+		</main>
+	</div>
 </body>
+
 </html>

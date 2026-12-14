@@ -28,25 +28,26 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor
 public class HighLowController {
 
-    private final HighLowService service;
+	private final HighLowService service;
 
-    @GetMapping("/play")
-    public String show(Model model, @AuthenticationPrincipal LoginUserDetails loginUser,
-            HttpServletResponse response) {
-        Card dealerCard = service.start();
+	@GetMapping("/play")
+	public String show(Model model, @AuthenticationPrincipal LoginUserDetails loginUser,
+			HttpServletResponse response) {
+		Card dealerCard = service.prepareDealerCard();
 
-        log.debug("Game Start");
-        
-        model.addAttribute("activeMenu", "highlow");
-        model.addAttribute("dealerCard", dealerCard);
-        
-        return "highlow/play";
-    }
+		log.debug("Game Start");
 
-    @PostMapping("/play")
-    @ResponseBody
-    public HighLowResult play(@RequestParam("prediction") Prediction prediction,
-            @AuthenticationPrincipal LoginUserDetails loginUser) {
-        return service.play(prediction);
-    }
+		model.addAttribute("activeMenu", "highlow");
+		model.addAttribute("dealerCard", dealerCard);
+
+		return "highlow/play";
+	}
+
+	@PostMapping("/play")
+	@ResponseBody
+	public HighLowResult play(@RequestParam("prediction") Prediction prediction,
+			@AuthenticationPrincipal LoginUserDetails loginUser) {
+		Long playerId = loginUser.getUser().getUserId();
+		return service.play(playerId, prediction);
+	}
 }
