@@ -3,7 +3,7 @@ package jp.co.sfrontier.ss3.app.game.highlow.domain;
 import jp.co.sfrontier.ss3.app.common.GameResult;
 
 /**
- * じゃんけんゲーム固有の処理を提供するクラス
+ * ハイアンドローゲーム固有の処理を提供するクラス
  */
 public class HighLowRule {
 	/**

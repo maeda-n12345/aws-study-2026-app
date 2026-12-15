@@ -13,7 +13,9 @@ import jp.co.sfrontier.ss3.app.history.entity.ResultHistory;
 import jp.co.sfrontier.ss3.app.history.service.ResultHistoryService;
 
 
-/** ハイアンドローの対戦履歴を保存する。 */
+/**
+ * ハイアンドローの対戦履歴を保存する。
+ */
 @Service
 public class HighLowHistoryRecorder {
 
