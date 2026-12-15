@@ -29,7 +29,11 @@ import lombok.extern.slf4j.Slf4j;
 public class HighLowController {
 
 	private final HighLowService service;
-
+	
+	/**
+	 * 対戦画面を表示する
+	 * @return 画面テンプレート名
+	 */
 	@GetMapping("/play")
 	public String show(Model model, @AuthenticationPrincipal LoginUserDetails loginUser,
 			HttpServletResponse response) {
@@ -43,11 +47,21 @@ public class HighLowController {
 		return "highlow/play";
 	}
 
+	/**
+	 * プレイヤーの予想を受け取り、結果をJSONで返す
+	 * 
+	 * @param prediction プレイヤーの予想
+	 * @param loginUser ログイン中のユーザー情報
+	 * @return 両者のカード、プレイヤーの予想、勝敗、連取数
+	 */
 	@PostMapping("/play")
 	@ResponseBody
 	public HighLowResult play(@RequestParam("prediction") Prediction prediction,
 			@AuthenticationPrincipal LoginUserDetails loginUser) {
+		
+		// ログイン情報からプレイヤーのIDを取得する
 		Long playerId = loginUser.getUser().getUserId();
+		
 		return service.play(playerId, prediction);
 	}
 }

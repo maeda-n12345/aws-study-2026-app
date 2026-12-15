@@ -12,6 +12,7 @@ import jp.co.sfrontier.ss3.app.game.highlow.domain.HighLowResult;
 import jp.co.sfrontier.ss3.app.history.entity.ResultHistory;
 import jp.co.sfrontier.ss3.app.history.service.ResultHistoryService;
 
+
 /** ハイアンドローの対戦履歴を保存する。 */
 @Service
 public class HighLowHistoryRecorder {
@@ -22,7 +23,13 @@ public class HighLowHistoryRecorder {
         this.historyService = historyService;
     }
 
-    /** プレイヤー側とCPU側の履歴を、既存の履歴サービスでまとめて保存する。 */
+	/**
+	 * 両者の履歴を作成し、保存する
+	 *
+	 * @param playerId プレイヤーのユーザーID
+	 * @param opponentId 対戦相手のユーザーID
+	 * @param result 対戦結果。勝敗はプレイヤー側の視点
+     */
     public void record(Long playerId, Long opponentId, HighLowResult result) {
         Objects.requireNonNull(playerId, "playerId は必須です");
         Objects.requireNonNull(opponentId, "opponentId は必須です");
@@ -41,6 +48,15 @@ public class HighLowHistoryRecorder {
         historyService.save(playerHistory, opponentHistory);
     }
 
+    /**
+     * ユーザー視点の履歴データを作成する。
+     * @param userId
+     * @param opponentId
+     * @param choice
+     * @param result
+     * @param now
+     * @return 履歴データ
+     */
     private ResultHistory createHistory(Long userId, Long opponentId, String choice,
             GameResult result, LocalDateTime now) {
         return ResultHistory.builder()
