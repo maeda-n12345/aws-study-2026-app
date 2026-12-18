@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper
+    namespace="jp.co.sfrontier.ss3.app.statistics.repository.mybatis.StatisticsMapper">
+
+    <!-- 集計結果をDTOのコンストラクタにマッピングする -->
+    <resultMap id="statisticsCountMap"
+        type="jp.co.sfrontier.ss3.app.statistics.dto.StatisticsCount">
+
+        <constructor>
+            <arg column="game_type_id" javaType="_int" />
+            <arg column="match_count" javaType="_long" />
+            <arg column="win_count" javaType="_long" />
+            <arg column="lose_count" javaType="_long" />
+            <arg column="draw_count" javaType="_long" />
+        </constructor>
+
+    </resultMap>
+
+    <!-- 指定されたユーザーの対戦成績をゲーム種別ごとに集計する -->
+    <select id="findStatisticsByUserId"
+        resultMap="statisticsCountMap">
+
+        SELECT
+            rh.GAME_TYPE_ID AS game_type_id,
+            COUNT(*) AS match_count,
+            SUM(CASE WHEN rh.RESULT_ID = 0 THEN 1 ELSE 0 END) AS win_count,
+            SUM(CASE WHEN rh.RESULT_ID = 1 THEN 1 ELSE 0 END) AS lose_count,
+            SUM(CASE WHEN rh.RESULT_ID = 2 THEN 1 ELSE 0 END) AS draw_count
+        FROM
+            RESULT_HISTORY_TBL rh
+        WHERE
+            rh.USER_ID = #{userId}
+        GROUP BY
+            rh.GAME_TYPE_ID
+
+    </select>
+
+</mapper>
