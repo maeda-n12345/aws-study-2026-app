@@ -18,7 +18,7 @@
 
 
       <p th:if="${loginMessage != null}"th:text="${loginMessage}"></p>
-      
+
       <form th:action="@{/login}" method="post">
 
         <div class="form-group">
@@ -35,7 +35,7 @@
 
       <div class="login-links">
         <a th:href="@{/register}">アカウントをお持ちでない方</a>
-        <a th:href="@{/changePassword}">パスワードを忘れた方</a>
+        <a th:href="@{/forgotPassword}">パスワードを忘れた方</a>
       </div>
 
     </div>

@@ -20,6 +20,14 @@ public interface UserMapper {
 	UserInformation findByUserNameOrMailAddress(@Param("userNameOrMailAddress") String userNameOrMailAddress);
 
 	/**
+	 * Cognitoのユーザー固有IDからユーザー情報を取得する
+	 *
+	 * @param cognitoSub Cognitoのユーザー固有ID
+	 * @return 一致するユーザー
+	 */
+	UserInformation findByCognitoSub(@Param("cognitoSub") String cognitoSub);
+
+	/**
 	 * 指定したユーザー名が登録済みか確認する
 	 *
 	 * @param userName 確認するユーザー名

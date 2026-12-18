@@ -11,12 +11,20 @@ public interface UserRepository {
 
 	/**
 	 * ユーザー名またはメールアドレスと一致するユーザー情報を取得する
-	 * 
+	 *
 	 * @param userName ユーザー名
 	 * @param mailAddress メールアドレス
-	 * @return ユーザー情報
+	 * @return 一致するユーザー情報
 	 */
 	Optional<UserInformation> findByUserNameOrMailAddress(String userNameOrMailAddress);
+
+	/**
+	 * Cognitoのユーザー固有IDからユーザー情報を取得する
+	 *
+	 * @param cognitoSub Cognitoのユーザー固有ID
+	 * @return 一致するユーザー情報
+	 */
+	Optional<UserInformation> findByCognitoSub(String cognitoSub);
 
 	/**
 	 * 指定したユーザー名が登録済みか確認する
@@ -44,7 +52,7 @@ public interface UserRepository {
 	 * @return 登録件数
 	 */
 	int insert(UserInformation user);
-	
+
 	/**
 	 * ユーザーのパスワードを更新する。
 	 *

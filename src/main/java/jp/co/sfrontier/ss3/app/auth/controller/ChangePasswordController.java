@@ -1,7 +1,5 @@
 package jp.co.sfrontier.ss3.app.auth.controller;
 
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 import org.springframework.stereotype.Controller;
@@ -13,70 +11,161 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import jp.co.sfrontier.ss3.app.auth.dto.ChangePasswordForm;
+import jp.co.sfrontier.ss3.app.auth.dto.ForgotPasswordForm;
 import jp.co.sfrontier.ss3.app.auth.service.ChangePasswordService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import software.amazon.awssdk.services.cognitoidentityprovider.model.CodeMismatchException;
+import software.amazon.awssdk.services.cognitoidentityprovider.model.ExpiredCodeException;
+import software.amazon.awssdk.services.cognitoidentityprovider.model.InvalidPasswordException;
+import software.amazon.awssdk.services.cognitoidentityprovider.model.LimitExceededException;
+import software.amazon.awssdk.services.cognitoidentityprovider.model.TooManyRequestsException;
 
 /**
- * パスワード変更画面を制御するクラス
+ * パスワード再設定画面を制御するクラス
  */
 @Controller
 @RequiredArgsConstructor
+@Slf4j
 public class ChangePasswordController {
 
-	private final ChangePasswordService service;
+    private final ChangePasswordService service;
 
-	/**
-	 * パスワード変更画面を表示する。
-	 *
-	 * @param model 画面へ渡す情報
-	 * @return 変更画面のテンプレート名
-	 */
-	@GetMapping("/changePassword")
-	public String showChangePasswordPage(Model model) {
-		model.addAttribute("changePasswordForm", new ChangePasswordForm());
-		return "auth/changePassword";
-	}
+    /**
+     * 確認コード送信画面を表示する。
+     */
+    @GetMapping("/forgotPassword")
+    public String showForgotPasswordPage(Model model) {
 
-	@PostMapping("/changePassword")
-	public String changePassword(@Valid @ModelAttribute("changePasswordForm") ChangePasswordForm form,
-			BindingResult bindingResult, Model model, HttpServletRequest request,
-			RedirectAttributes redirectAttributes) {
+        model.addAttribute("forgotPasswordForm", new ForgotPasswordForm());
 
-		// 入力項目のバリデーションチェックを行う
-		if (bindingResult.hasErrors()) {
-			return "auth/changePassword";
-		}
+        return "auth/forgotPassword";
+    }
 
-		// パスワードを変更する
-		boolean success = service.changePassword(form.getUserNameOrMailAddress(), form.getNewPassword());
+    /**
+     * パスワード再設定用の確認コードを送信する。
+     */
+    @PostMapping("/forgotPassword")
+    public String sendConfirmationCode(
+            @Valid @ModelAttribute("forgotPasswordForm") ForgotPasswordForm form,
+            BindingResult bindingResult,
+            RedirectAttributes redirectAttributes) {
 
-		// ユーザ名やメールアドレスが存在しない場合はエラーメッセージを出す
-		if (!success) {
-			model.addAttribute("errorMessage", "ユーザ名またはメールアドレスが存在しません");
-			return "auth/changePassword";
-		}
+        // 入力項目のバリデーションチェックを行う
+        if (bindingResult.hasErrors()) {
+            return "auth/forgotPassword";
+        }
 
-		// パスワード変更したらログインしホーム画面に遷移する
-		try {
-			// 既にログイン中なら、現在のセッションを終了する
-			if (request.getUserPrincipal() != null) {
-				request.logout();
-			}
+        try {
+            // Cognitoから確認コードを送信する
+            service.sendConfirmationCode(
+                    form.getUserNameOrMailAddress());
 
-			// 変更したパスワードでログインする
-			request.login(
-					form.getUserNameOrMailAddress(),
-					form.getNewPassword());
+        } catch (RuntimeException e) {
 
-		} catch (ServletException exception) {
-			// パスワード変更は完了済みなので、手動ログインを案内する
-			redirectAttributes.addFlashAttribute(
-					"loginMessage",
-					"パスワードを変更しました。ログインしてください。");
+            // ユーザーの存在有無などを画面に公開しない
+            log.warn("確認コード送信処理に失敗しました。例外種別: {}",
+                    e.getClass().getSimpleName());
+        }
 
-			return "redirect:/login";
-		}
+        // パスワード再設定画面へユーザー名を引き渡す
+        redirectAttributes.addFlashAttribute(
+                "resetUsername",
+                form.getUserNameOrMailAddress());
 
-		return "redirect:/home";
-	}
+        redirectAttributes.addFlashAttribute(
+                "message",
+                "再設定可能なアカウントの場合、登録済みのメールアドレスに確認コードが送信されます。");
+
+        return "redirect:/changePassword";
+    }
+
+    /**
+     * パスワード再設定画面を表示する。
+     */
+    @GetMapping("/changePassword")
+    public String showChangePasswordPage(Model model) {
+
+        ChangePasswordForm form = new ChangePasswordForm();
+
+        // 確認コード送信画面から引き渡されたユーザー名を設定する
+        Object username = model.getAttribute("resetUsername");
+
+        if (username instanceof String value) {
+            form.setUserNameOrMailAddress(value);
+        }
+
+        model.addAttribute("changePasswordForm", form);
+
+        return "auth/changePassword";
+    }
+
+    /**
+     * 確認コードを検証し、パスワードを再設定する。
+     */
+    @PostMapping("/changePassword")
+    public String changePassword(
+            @Valid @ModelAttribute("changePasswordForm") ChangePasswordForm form,
+            BindingResult bindingResult,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+
+        // 入力項目のバリデーションチェックを行う
+        if (bindingResult.hasErrors()) {
+            return "auth/changePassword";
+        }
+
+        try {
+            // Cognitoのパスワードを再設定する
+            service.changePassword(
+                    form.getUserNameOrMailAddress(),
+                    form.getConfirmationCode(),
+                    form.getNewPassword());
+
+        } catch (CodeMismatchException e) {
+
+            model.addAttribute("errorMessage",
+                    "確認コードが正しくありません。");
+
+            return "auth/changePassword";
+
+        } catch (ExpiredCodeException e) {
+
+            model.addAttribute("errorMessage",
+                    "確認コードの有効期限が切れています。再度送信してください。");
+
+            return "auth/changePassword";
+
+        } catch (InvalidPasswordException e) {
+
+            model.addAttribute("errorMessage",
+                    "パスワードが設定条件を満たしていません。");
+
+            return "auth/changePassword";
+
+        } catch (LimitExceededException | TooManyRequestsException e) {
+
+            model.addAttribute("errorMessage",
+                    "操作回数の上限に達しました。時間をおいて再度お試しください。");
+
+            return "auth/changePassword";
+
+        } catch (RuntimeException e) {
+
+            log.error("パスワード再設定処理に失敗しました。例外種別: {}",
+                    e.getClass().getSimpleName());
+
+            model.addAttribute("errorMessage",
+                    "パスワードを再設定できませんでした。");
+
+            return "auth/changePassword";
+        }
+
+        // 再設定完了後、ログイン画面へ遷移する
+        redirectAttributes.addFlashAttribute(
+                "loginMessage",
+                "パスワードを変更しました。ログインしてください。");
+
+        return "redirect:/login";
+    }
 }

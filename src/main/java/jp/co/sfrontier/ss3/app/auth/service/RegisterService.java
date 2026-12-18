@@ -1,8 +1,7 @@
 package jp.co.sfrontier.ss3.app.auth.service;
 
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import jp.co.sfrontier.ss3.app.user.entity.UserInformation;
 import jp.co.sfrontier.ss3.app.user.repository.UserRepository;
@@ -17,7 +16,9 @@ public class RegisterService {
 
 	private final UserRepository userRepository;
 
-	private final PasswordEncoder passwordEncoder;
+	private final CognitoUserService cognitoUserService;
+
+	private final TransactionTemplate transactionTemplate;
 
 	/**
 	 * ユーザー名・メールアドレスの重複確認結果。
@@ -38,24 +39,46 @@ public class RegisterService {
 	}
 
 	/**
-	 * 新規ユーザを登録する
-	 */
-	@Transactional
-	public void register(String userName, String mailAddress, String password) {
+     * 新規ユーザーを登録する
+     */
+    public void register(String userName, String mailAddress, String password) {
 
-		// 平文のパスワードをハッシュ化する
-		String encodedPassword = passwordEncoder.encode(password);
+        // Cognitoにユーザーを登録し、subを取得する
+        String cognitoSub = cognitoUserService.registerUser(
+                userName, mailAddress, password);
 
-		UserInformation user = new UserInformation();
-		user.setUserName(userName);
-		user.setMailAddress(mailAddress);
-		user.setPassword(encodedPassword);
-		user.setStatus(1);
+        try {
+            // DBにユーザー情報を登録する
+            transactionTemplate.executeWithoutResult(transactionStatus -> {
 
-		int insertedRows = userRepository.insert(user);
+                UserInformation user = new UserInformation();
+                user.setUserName(userName);
+                user.setMailAddress(mailAddress);
 
-		if (insertedRows != 1) {
-			throw new IllegalStateException("ユーザーの登録件数が不正です: " + insertedRows);
-		}
-	}
+                // passwordカラム削除までの暫定値
+                user.setPassword("COGNITO_MANAGED");
+
+                user.setStatus(1);
+                user.setCognitoSub(cognitoSub);
+
+                int insertedRows = userRepository.insert(user);
+
+                if (insertedRows != 1) {
+                    throw new IllegalStateException(
+                            "ユーザーの登録件数が不正です: " + insertedRows);
+                }
+            });
+
+        } catch (RuntimeException e) {
+
+            // DBへの登録に失敗した場合はCognito側の登録を取り消す
+            try {
+                cognitoUserService.deleteUser(cognitoSub);
+            } catch (RuntimeException cleanupException) {
+                e.addSuppressed(cleanupException);
+            }
+
+            throw e;
+        }
+    }
 }
