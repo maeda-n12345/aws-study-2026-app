@@ -4,7 +4,7 @@ package jp.co.sfrontier.ss3.app.common;
  * ゲームの種別を表す列挙型。
  */
 public enum GameType {
-	JANKEN(0, "じゃんけん"), LOOKOVERTHERE(1, "あっちむいてほい");
+	JANKEN(0, "じゃんけん"), LOOKOVERTHERE(1, "あっちむいてほい"),HIGHANDLOW(2,"ハイアンドロー");
 
 	/** DBに入る値 */
 	private final int id;
