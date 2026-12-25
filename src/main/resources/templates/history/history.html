@@ -40,8 +40,8 @@
         </header>
 
 
-		<!-- じゃんけん・あっちむいてほい -->
-		<table class="history-table" th:if="${tab == 'janken' or tab == 'acchi'}">
+		<!-- 一覧表示・じゃんけん・あっちむいてほい -->
+		<table class="history-table" th:if="${tab == 'janken' or tab == 'acchi' or tab == 'all'}">
 		    <thead>
 		        <tr>
 		            <th>対戦日時</th>
@@ -63,8 +63,8 @@
 		    </tbody>
 		</table>
 
-		<!-- 一覧表示・ハイアンドロー -->
-		<table class="history-table" th:if="${tab == 'highandlow' or tab == 'all'}">
+		<!-- ハイアンドロー -->
+		<table class="history-table" th:if="${tab == 'highandlow'}">
 		    <thead>
 		        <tr>
 		            <th>対戦日時</th>
