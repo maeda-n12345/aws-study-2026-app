@@ -82,6 +82,7 @@ class HighLowServiceTest {
 
 		service.prepareDealerCard();
 		service.play(PLAYER_ID, Prediction.HIGH);
+		service.prepareDealerCard();
 		HighLowResult loss = service.play(PLAYER_ID, Prediction.HIGH);
 		Card nextDealer = service.prepareDealerCard();
 

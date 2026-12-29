@@ -5,6 +5,7 @@
   const options = document.getElementById("highlow-options");
   const playScreen = document.getElementById("highlow-play");
   const resultScreen = document.getElementById("highlow-result");
+  const recoverButton = document.getElementById("highlow-recover");
   const parentCard = document.getElementById("highlow-parent-card");
   const status = document.getElementById("highlow-status");
   const outcome = document.getElementById("highlow-outcome");
@@ -50,6 +51,12 @@
     }
 
     const response = await fetch(url, { method: "POST", headers, body });
+    if (!response.redirected && response.status === 409) {
+      return null;
+    }
+    if (response.redirected || !response.ok) {
+      throw new Error("対戦結果の取得に失敗しました。");
+    }
     return response.json();
   }
 
@@ -73,6 +80,12 @@
     outcome.focus();
   }
 
+  function showRecovery(message) {
+    status.textContent = message;
+    recoverButton.hidden = false;
+    recoverButton.focus();
+  }
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (options.disabled) {
@@ -87,12 +100,16 @@
 
     try {
       const result = await post(form.action, body);
+      if (!result) {
+        showRecovery("この対戦の受付は終了しました。親カードを取得し直してください。");
+        return;
+      }
 
       status.textContent = "";
       showResult(result);
-    } catch (error) {
-      options.disabled = false;
-      status.textContent = "対戦結果を表示できませんでした。 " + error.message;
+    } catch {
+      // サーバーで対戦が確定した可能性があるため、予想の再送信は受け付けない。
+      showRecovery("対戦結果を確認できませんでした。親カードを取得し直してください。");
     }
   });
 
