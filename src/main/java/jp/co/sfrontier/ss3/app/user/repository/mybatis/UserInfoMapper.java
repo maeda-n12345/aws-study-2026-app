@@ -23,4 +23,7 @@ public interface UserInfoMapper {
 
 	// ユーザーの状態を更新する
 	int updateStatus(@Param("request")UserUpdateRequest request);
+
+	// ユーザーIDからCognitoのSubを取得する
+	String findCognitoSubByUserId(@Param("userId") Long userId);
 }

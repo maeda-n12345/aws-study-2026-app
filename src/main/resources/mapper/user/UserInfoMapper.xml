@@ -52,6 +52,15 @@
 
 	</select>
 
+	<!-- ユーザーIDからCognitoのSubを取得する -->
+	<select id="findCognitoSubByUserId" resultType="string">
+		SELECT
+		cognito_sub
+		FROM user_information_tbl
+		WHERE user_id = #{userId}
+
+	</select>
+
 	<!-- IDは完全一致、名前は部分一致で検索する -->
 	<select id="search" resultMap="userInfoMap">
 

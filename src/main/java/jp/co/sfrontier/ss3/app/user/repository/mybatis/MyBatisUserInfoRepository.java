@@ -51,4 +51,12 @@ public class MyBatisUserInfoRepository implements UserInfoRepository{
 		return mapper.updateStatus(request);
 	}
 
+	/**
+	 * ユーザーIDからCognitoのSubを取得する
+	 */
+	@Override
+	public String findCognitoSubByUserId(Long userId) {
+		return mapper.findCognitoSubByUserId(userId);
+	}
+
 }

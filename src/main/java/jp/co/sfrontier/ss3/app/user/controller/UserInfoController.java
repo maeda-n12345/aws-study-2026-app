@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import jp.co.sfrontier.ss3.app.user.dto.UserInfoResponse;
 import jp.co.sfrontier.ss3.app.user.dto.UserSearchRequest;
@@ -74,14 +75,25 @@ public class UserInfoController {
 		return "user/edit";
 	}
 
-	/**
-	 * status更新のみ
-	 */
 	@PostMapping("/user/status/update")
 	public String updateStatus(
-			@ModelAttribute UserUpdateRequest userUpdateRequest) {
+			@ModelAttribute UserUpdateRequest userUpdateRequest,
+			RedirectAttributes redirectAttributes) {
 
-		service.updateStatus(userUpdateRequest);
+		try {
+			boolean updated = service.updateStatus(userUpdateRequest);
+
+			if (updated) {
+				redirectAttributes.addFlashAttribute(
+						"successMessage", "ユーザーのステータスを更新しました。");
+			} else {
+				redirectAttributes.addFlashAttribute(
+						"errorMessage", "ユーザーのステータスを更新できませんでした。");
+			}
+		} catch (RuntimeException e) {
+			redirectAttributes.addFlashAttribute(
+					"errorMessage", "更新中にエラーが発生しました。");
+		}
 
 		return "redirect:/user/list";
 	}

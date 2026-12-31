@@ -22,4 +22,9 @@ public interface UserInfoRepository {
 
 	// ユーザーの状態を更新する
 	int updateStatus(UserUpdateRequest userUpdateRequest);
+
+	/**
+	 * ユーザーIDからCognitoのSubを取得する
+	 */
+	String findCognitoSubByUserId(Long userId);
 }
